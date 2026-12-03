@@ -1,0 +1,48 @@
+{
+ "reps_ge100": 1,
+ "n_reps": 20,
+ "units_q4": 39.05,
+ "units_q13": 29.6,
+ "yoy_2025": -0.79,
+ "disc_ach_min": 99.84,
+ "disc_ach_max": 100.07,
+ "region_share": {
+  "Central": 19.63,
+  "East": 20.94,
+  "North": 20.12,
+  "South": 19.58,
+  "West": 19.74
+ },
+ "cat_share": {
+  "Apparel": 25.24,
+  "Electronics": 23.94,
+  "FMCG": 24.93,
+  "Furniture": 25.89
+ },
+ "anomaly": [
+  {
+   "anomaly_type": "near_zero_units",
+   "lines": 49,
+   "revenue_at_stake": 545905.25
+  },
+  {
+   "anomaly_type": "target_miss",
+   "lines": 45,
+   "revenue_at_stake": 10896333.69
+  },
+  {
+   "anomaly_type": "volume_spike",
+   "lines": 44,
+   "revenue_at_stake": 26460190.17
+  }
+ ],
+ "rep_median_ach": 98.73,
+ "lines_by_year": {
+  "2024": 1830,
+  "2025": 1825,
+  "2026": 1345
+ },
+ "days": 1000,
+ "last_month_partial": true,
+ "ach_by_type_below": 2543
+}

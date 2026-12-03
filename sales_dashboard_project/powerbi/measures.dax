@@ -1,0 +1,75 @@
+// =====================================================================
+// DAX for the Sales Performance Dashboard (Power BI Desktop)
+// Table names: sales_clean (fact) and 'Date' (calendar). Create each
+// item via Modeling > New measure / New table.
+// =====================================================================
+
+// ---------- Calendar table (New table) ----------
+Date =
+ADDCOLUMNS (
+    CALENDAR ( MIN ( sales_clean[date] ), MAX ( sales_clean[date] ) ),
+    "Year", YEAR ( [Date] ),
+    "Quarter", "Q" & QUARTER ( [Date] ),
+    "Month No", MONTH ( [Date] ),
+    "Month", FORMAT ( [Date], "mmm" ),
+    "Year-Month", FORMAT ( [Date], "yyyy-mm" ),
+    "Is Q4", IF ( MONTH ( [Date] ) >= 10, "Q4 (peak)", "Q1-Q3" )
+)
+// Then: mark as date table (Table tools > Mark as date table > Date[Date])
+// Relationship: Date[Date] 1 --> * sales_clean[date]
+// Sort 'Month' by 'Month No'.
+
+// ---------- Core measures ----------
+Total Revenue = SUM ( sales_clean[revenue] )
+Net Revenue   = SUM ( sales_clean[net_revenue] )
+Total Target  = SUM ( sales_clean[target] )
+Units Sold    = SUM ( sales_clean[units_sold] )
+Sales Lines   = COUNTROWS ( sales_clean )
+
+Variance to Target = [Total Revenue] - [Total Target]
+Target Achievement % = DIVIDE ( [Total Revenue], [Total Target] )
+Avg Discount % = DIVIDE ( AVERAGE ( sales_clean[discount_pct] ), 100 )
+Discount Given = SUM ( sales_clean[discount_amount] )
+Avg Revenue per Line = DIVIDE ( [Total Revenue], [Sales Lines] )
+
+Target Met Rate % =
+DIVIDE (
+    CALCULATE ( COUNTROWS ( sales_clean ), sales_clean[target_met] = TRUE () ),
+    [Sales Lines]
+)
+
+Achievement Status =
+IF ( [Target Achievement %] >= 1, "At/above target", "Below target" )
+
+// ---------- Time intelligence ----------
+Revenue LY = CALCULATE ( [Total Revenue], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+YoY Growth % = DIVIDE ( [Total Revenue] - [Revenue LY], [Revenue LY] )
+Revenue YTD = TOTALYTD ( [Total Revenue], 'Date'[Date] )
+Revenue Prev Month = CALCULATE ( [Total Revenue], DATEADD ( 'Date'[Date], -1, MONTH ) )
+MoM Growth % = DIVIDE ( [Total Revenue] - [Revenue Prev Month], [Revenue Prev Month] )
+Revenue Rolling 3M =
+CALCULATE (
+    [Total Revenue],
+    DATESINPERIOD ( 'Date'[Date], MAX ( 'Date'[Date] ), -3, MONTH )
+)
+
+// ---------- Share and ranking ----------
+Revenue Share of Total % =
+DIVIDE ( [Total Revenue], CALCULATE ( [Total Revenue], ALLSELECTED ( sales_clean ) ) )
+
+Rep Rank by Achievement =
+RANKX ( ALLSELECTED ( sales_clean[rep_alias] ), [Target Achievement %], , DESC, DENSE )
+
+Top Region =
+VAR t = TOPN ( 1, ALLSELECTED ( sales_clean[region] ), [Total Revenue], DESC )
+RETURN CONCATENATEX ( t, sales_clean[region], ", " )
+
+// ---------- Anomalies ----------
+Anomaly Lines = CALCULATE ( COUNTROWS ( sales_clean ), sales_clean[anomaly_flag] = TRUE () )
+Anomaly Rate % = DIVIDE ( [Anomaly Lines], [Sales Lines] )
+Revenue Excl Anomalies = CALCULATE ( [Total Revenue], sales_clean[anomaly_flag] = FALSE () )
+
+// ---------- Dynamic titles ----------
+Title Revenue =
+"Revenue " & FORMAT ( [Total Revenue] / 1000000, "#,0.0" ) & "M  |  "
+    & FORMAT ( [Target Achievement %], "0.0%" ) & " of target"

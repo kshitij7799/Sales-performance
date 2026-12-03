@@ -1,0 +1,58 @@
+{
+  "rows": 5000,
+  "date_min": "2024-01-01",
+  "date_max": "2026-09-26",
+  "total_revenue": 1242116964.38,
+  "total_net_revenue": 1085052605.56,
+  "total_target": 1259008809.27,
+  "achievement_pct": 98.66,
+  "avg_discount_pct": 12.62,
+  "total_units": 157326,
+  "target_met_rate_pct": 49.14,
+  "anomaly_rows": 138,
+  "anomaly_rate_pct": 2.76,
+  "q4_unit_uplift_pct": 31.92,
+  "best_region": "East",
+  "best_region_revenue": 260135531.38,
+  "weakest_region": "South",
+  "weakest_region_revenue": 243168789.9,
+  "best_category": "Furniture",
+  "best_category_share_pct": 25.89,
+  "top_rep_by_revenue": "Rep K",
+  "top_rep_revenue": 72238944.05,
+  "top_rep_by_achievement": "Rep D",
+  "top_rep_achievement_pct": 100.3,
+  "lowest_rep_by_achievement": "Rep S",
+  "lowest_rep_achievement_pct": 96.96,
+  "top_product": "P018",
+  "top_product_revenue": 31731200.99,
+  "best_full_month": "2025-10",
+  "best_full_month_revenue": 51529254.29,
+  "weakest_full_month": "2025-02",
+  "weakest_full_month_revenue": 31397365.99,
+  "revenue_by_year": {
+    "2024": 464034344.9,
+    "2025": 460350791.31,
+    "2026": 317731828.17
+  },
+  "revenue_by_region": {
+    "Central": 243772385.6,
+    "East": 260135531.38,
+    "North": 249877083.43,
+    "South": 243168789.9,
+    "West": 245163174.07
+  },
+  "revenue_by_category": {
+    "Apparel": 313515883.61,
+    "Electronics": 297320306.79,
+    "FMCG": 309650718.19,
+    "Furniture": 321630055.79
+  },
+  "achievement_by_region": {
+    "Central": 99.13,
+    "East": 97.53,
+    "North": 98.68,
+    "South": 98.87,
+    "West": 99.17
+  }
+}

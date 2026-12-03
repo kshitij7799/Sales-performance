@@ -1,0 +1,25 @@
+column_name,source,data_type,sample_value_1,sample_value_2,sample_value_3,nullable,description
+row_id,derived,integer,1,2,3,No,Row number in the raw file (1-based). Used to trace a clean row back to the source and to the anomaly log.
+date,raw,date (YYYY-MM-DD),2024-01-01,2024-01-01,2024-01-01,No,Calendar date on which the sales line was recorded.
+year,derived,integer,2024,2024,2024,No,Calendar year extracted from date.
+quarter,derived,text (Q1-Q4),Q1,Q1,Q1,No,Calendar quarter. Q4 (Oct-Dec) carries a ~30% seasonal volume uplift.
+month,derived,integer (1-12),1,1,1,No,Calendar month number extracted from date.
+month_name,derived,text,Jan,Jan,Jan,No,Three-letter month name (Jan..Dec) for chart labels.
+year_month,derived,text (YYYY-MM),2024-01,2024-01,2024-01,No,Year-month key used for monthly trends and sorting.
+region,raw,text,Central,Central,East,No,"Sales region: North, South, East, West or Central."
+sales_rep,raw,text,REP11,REP06,REP08,No,Raw sales representative code (REP01-REP20). Removed from the clean data for anonymisation.
+rep_alias,derived,text,Rep K,Rep F,Rep H,No,Anonymised representative label (Rep A .. Rep T). Use this in shared reports.
+product_id,raw,text,P036,P013,P001,No,Product code P001-P050. Note: the source data does not map a product to a single category.
+category,raw,text,FMCG,Furniture,Electronics,No,"Product category recorded on the sales line: Electronics, Apparel, Furniture or FMCG."
+units_sold,raw,integer,9,6,15,No,Number of units sold on the line (must be > 0).
+unit_price,raw,decimal,11117.16,12007.17,12971.99,No,"List price per unit in currency units, before discount."
+revenue,raw,decimal,100054.44,72043.02,194579.85,No,Gross revenue = units_sold x unit_price (before discount). Verified during cleaning.
+discount_pct,raw,decimal (0-100),15.9,8.5,4.9,No,"Discount given on the line, as a percentage of gross revenue."
+discount_amount,derived,decimal,15908.66,6123.66,9534.41,No,revenue x discount_pct / 100.
+net_revenue,derived,decimal,84145.78,65919.36,185045.44,No,revenue - discount_amount (revenue after discount).
+target,raw,decimal,93720.49,79128.35,187402.65,No,Sales target for the line in currency units.
+variance,derived,decimal,6333.95,-7085.33,7177.2,No,revenue - target. Positive = ahead of target.
+achievement_pct,derived,decimal,106.76,91.05,103.83,No,revenue / target x 100.
+target_met,derived,boolean,True,False,True,No,True when revenue >= target.
+anomaly_flag,derived,boolean,False,False,False,No,"True when a rule flags the row: near-zero units, volume spike or target miss."
+anomaly_type,derived,text,none,none,none,No,"none, near_zero_units, volume_spike, target_miss (or combined with '+')."
